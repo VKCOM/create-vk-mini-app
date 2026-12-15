@@ -9,7 +9,7 @@
     "create-vk-mini-app": "./bin/create-vk-mini-app.js"
   },
   "scripts": {
-    "build": "tsc && esbuild src/create-vk-mini-app.ts --bundle --platform=node --target=node18.0 --outfile=bin/create-vk-mini-app.js",
+    "build": "tsc && esbuild src/create-vk-mini-app.ts --bundle --platform=node --target=node22.20 --external:skills --external:add-mcp --outfile=bin/create-vk-mini-app.js",
     "lint:eslint": "eslint ./src --ext=ts",
     "lint:prettier": "prettier --check --ignore-unknown .",
     "lint:fix": "eslint ./src --ext=ts --fix",
@@ -17,7 +17,7 @@
     "prepublishOnly": "yarn build"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.20.0"
   },
   "keywords": [],
   "author": {
@@ -29,6 +29,10 @@
     "chalk": "4.1.0",
     "minimist": "^1.2.8",
     "prompts": "^2.4.2"
+  },
+  "optionalDependencies": {
+    "add-mcp": "2.8.0",
+    "skills": "1.11.0"
   },
   "devDependencies": {
     "@types/fs-extra": "^11.0.4",

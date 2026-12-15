@@ -7,3 +7,6 @@ runs:
     - name: Run linters
       run: yarn lint:ci
       shell: bash
+    - name: Build the generator
+      run: yarn build
+      shell: bash
