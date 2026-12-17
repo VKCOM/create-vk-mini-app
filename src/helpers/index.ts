@@ -5,3 +5,4 @@ export { getFullDirectoryName } from './getFullDirectoryName';
 export { findTemplatesByLang } from './findTemplatesByLang';
 export { showCopySuccessInfo } from './showCopySuccessInfo';
 export { buildConfigFromCLIArgs } from './buildConfigFromCLIArgs';
+export { checkNodeVersion } from './checkNodeVersion';

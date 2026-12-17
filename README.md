@@ -14,6 +14,8 @@
 
 - Интерактивный режим создания проекта.
 
+- Необязательная настройка скиллов и MCP для ИИ-клиентов.
+
 - Бесплатный хостинг мини-приложения при помощи [vk-miniapps-deploy](https://dev.vk.ru/ru/mini-apps/development/hosting).
 
 ## Запуск
@@ -38,13 +40,9 @@ npm init @vkontakte/vk-mini-app@latest [app-dir-name] -- [params]
 npx @vkontakte/create-vk-mini-app [app-dir-name] [params]
 ```
 
-### Для Node.js < 18.0.0
+### Требования к Node.js
 
-Если вы используете более раннюю версию Node.js, чем 18.0.0, то вам нужен пакет create-vk-mini-app версии 1. Чтобы указать номер версии, введите `@1` после названия пакета.
-
-```
-npx @vkontakte/create-vk-mini-app@1 [app-dir-name] [options]
-```
+Для запуска требуется Node.js версии 22.20.0 или новее.
 
 ### Дальнейшие шаги
 
@@ -61,6 +59,8 @@ npx @vkontakte/create-vk-mini-app@1 [app-dir-name] [options]
   - VKUI+Bridge
 
   [Подробнее о шаблонах](#project-templates)
+
+- Подключение ИИ-инструментов — необязательный шаг с ответом «Да» по умолчанию. Затем самостоятельно отметьте нужных клиентов: заранее никто не выбран.
 
 ## Параметры командной строки
 
@@ -90,6 +90,22 @@ npx @vkontakte/create-vk-mini-app@1 [app-dir-name] [options]
 <td><b>--template={name}</b><br/>или<br/><b>--t={name}</b></td>
 <td>Структурный шаблон — набор библиотек, которые будут включены в приложение при создании. Возможные значения <code>{name}</code>: <ul><li>vkui-bridge-router</li><li>vkui-bridge</li></ul> </td>
 </tr>
+<tr>
+<td><b>--ai</b></td>
+<td>Включает настройку ИИ-инструментов и предлагает выбрать клиентов в меню.</td>
+</tr>
+<tr>
+<td><b>--ai={clients}</b></td>
+<td>Настраивает перечисленных клиентов без ИИ-меню, например <code>--ai=cursor,codex</code>.</td>
+</tr>
+<tr>
+<td><b>--no-ai</b></td>
+<td>Пропускает настройку ИИ-инструментов и вопрос о её включении.</td>
+</tr>
+<tr>
+<td><b>--list-ai-agents</b></td>
+<td>Выводит ID, названия и возможности клиентов без создания проекта.</td>
+</tr>
 </tbody>
 </table>
 
@@ -110,6 +126,17 @@ npm init  @vkontakte/vk-mini-app . -- --template=vkui-bridge
 ```
 
 Создаст проект из структурного шаблона `VKUI+Bridge`. Скрипт запросит имя папки и язык программирования.
+
+## ИИ-инструменты
+
+Для поддерживаемых клиентов шаг устанавливает скиллы из [VK Dev Agent Kit](https://github.com/VKCOM/vk-dev-agent-kit) и [VKUI](https://vkui.io), а также настраивает MCP-серверы [@vkontakte/dev-mcp](https://dev.vk.ru/ru/development/mcp) и [@vkontakte/vkui-mcp](https://vkui.io/overview/mcp/). Посмотрите доступные ID и укажите нужных клиентов через `--ai=...`:
+
+```bash
+npx @vkontakte/create-vk-mini-app@latest --list-ai-agents
+npx @vkontakte/create-vk-mini-app@latest mini-app --typescript --template=vkui-bridge-router --ai=cursor,codex
+```
+
+Без интерактивного терминала ИИ-шаг по умолчанию пропускается; для его включения укажите `--ai=...`. Новые MCP-подключения добавляются в проект, существующие подключения учитываются. При ограничениях клиента или ошибках CLI показывает инструкции для ручной настройки. Авторизация и включение MCP выполняются отдельно.
 
 ## <a id='project-templates'/> Структурные шаблоны
 
